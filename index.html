@@ -10,7 +10,7 @@
 </head>
 <body id="overview">
 <header><div class="wrap"><a class="brand" href="#overview"><img width="40" height="40" src="assets/mark.svg" alt="">IONIC</a>
-<nav aria-label="Main"><a class="active" href="#overview">Overview</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a></nav>
+<nav aria-label="Main"><a class="active" href="#overview">Overview</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a class="repro" href="#reproduce">Reproduce</a></nav>
 <a class="git" href="https://github.com/li-shutong/IONIC"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.08.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.64 7.64 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg>GitHub <span>↗</span></a>
 </div></header>
 <main class="wrap">
@@ -48,8 +48,13 @@
 </section>
 <section id="results"><div class="kicker">Results</div><h2>How close are the predictions?</h2>
 <p class="intro">Root mean square error (RMSE) measures the difference between predicted and observed electron densities. Shorter bars indicate lower error. All values are in 10¹¹ electrons per cubic meter.</p>
+<figure class="maps"><img src="assets/readme/day.png" alt="Twelve maps of reconstructed electron density at 300 km" loading="lazy"><figcaption>Electron density at 300 km over China and neighboring regions, shown at two-hour intervals in UT.</figcaption></figure>
 <div class="toggle"><button aria-pressed="true">Independent satellites</button><button aria-pressed="false">Vertical profiles</button></div>
 <div id="charts" aria-live="polite"></div><p id="note"></p>
+</section>
+<section id="reproduce"><div class="kicker">Reproduction</div><h2>From observations to evaluation</h2>
+<p class="intro">The study splits observations by day to keep training and test measurements separate. The protocol covers data selection, simulation, training and independent validation. Use the Python helper to check reported reductions or compute RMSE from matched observations.</p>
+<div class="resources"><a class="more" href="https://github.com/li-shutong/IONIC/blob/main/docs/reproduction.md">Experimental protocol ↗</a><a class="more" href="https://github.com/li-shutong/IONIC/blob/main/tools/rmse.py">RMSE script ↗</a></div>
 </section>
 <footer><a class="brand" href="#overview"><img width="34" height="34" src="assets/mark.svg" alt="">IONIC</a><a href="https://github.com/li-shutong/IONIC">GitHub ↗</a><a href="#overview">Back to top ↑</a></footer>
 </main>

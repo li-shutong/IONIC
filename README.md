@@ -1,34 +1,74 @@
-# IONIC
+<div align="center">
 
-**Ionospheric One-forward Network with Interpretable Coupling**
+<h1>IONIC: Ionospheric One-forward Network<br>with Interpretable Coupling</h1>
 
-[![IONIC · 93-second research film. Select to open the full-resolution player.](assets/preview.webp)](https://li-shutong.github.io/IONIC/#video)
+**3D ionospheric tomography from a single epoch of GNSS observations**
 
-IONIC reconstructs regional 3D ionospheric electron density from GNSS ray measurements, time and space weather in one forward pass. The project page includes a chaptered film, an interactive profile schematic and comparisons with NeQuick.
+**English** · [简体中文](README_ZH.md)
 
-## How it works
+<a href="https://li-shutong.github.io/IONIC/"><img src="assets/readme/project.svg" height="36" alt="Project page"></a> <a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/readme/video.svg" height="36" alt="Video · 1:33"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="36" alt="Reproduction"></a>
 
-- **Learn a spatial prior.** A decoder learns vertical profile shapes from six years of NeQuick simulations. The network then learns from real observations across many days.
-- **Train with complementary observations.** Ionosondes directly constrain four layer parameters. COSMIC-2 radio occultation profiles constrain electron density through the decoder.
-- **Reconstruct in one pass.** Five interpretable parameter maps determine local vertical profiles. A reconstruction takes 6.8 ms on the CPU used in the study.
+<a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/preview.webp" width="100%" alt="IONIC research film · select for full-resolution playback"></a>
 
-## Validation
+</div>
 
-Electron density RMSE in 10¹¹ electrons per cubic meter. Lower values indicate smaller errors.
+## Overview
 
-| Test | NeQuick | IONIC |
-| --- | ---: | ---: |
-| Ionosonde profiles below the F2 peak | 3.988 | **1.699** |
-| COSMIC-2 RO profiles above the F2 peak | 7.207 | **2.622** |
-| Independent Swarm measurements | 5.061 | **2.142** |
-| Independent COSMIC-2 IVM measurements | 6.550 | **2.555** |
+**Can observations collected over many days reveal the vertical structure missing from a single snapshot?** Each GNSS ray measures an integral of electron density. Different vertical profiles can produce the same integral, especially where few rays cross.
 
-## Running the site
+IONIC learns a prior on profile shapes from six years of simulations, then adapts the mapping from rays to ionospheric structure using observations collected throughout 2025. At inference, it reconstructs the electron density field over China and neighboring regions from **90 to 1,000 km** in one forward pass. It needs no explicit background field or iterative solver at each epoch.
 
-Serve the repository root with a static web server supporting byte ranges for video seeking. There is no build step. For GitHub Pages, select the root of the main branch as the publishing source.
+| Screened GNSS measurements | CPU time per reconstruction | Swarm RMSE reduction | COSMIC-2 IVM RMSE reduction |
+| :---: | :---: | :---: | :---: |
+| **593.5 million** | **6.8 ms** | **57.7%** | **61.0%** |
 
-## Assets
+Both reductions compare IONIC with NeQuick on independent satellite measurements.
 
-- The 93-second film is a web encode of the approved IONIC video. The globe and interactive profile are illustrations.
-- Earth textures from the [three.js example collection](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets). Map geometry from [Natural Earth](https://www.naturalearthdata.com/).
-- DM Sans is distributed under the [SIL Open Font License](assets/OFL.txt).
+## Method
+
+[![GNSS inputs, joint supervision and the five parameters of an electron density profile](assets/readme/architecture.png)](https://li-shutong.github.io/IONIC/#method)
+
+1. **Estimate five parameter maps.** Iono-Trans uses multihead attention to combine GNSS ray geometry and slant total electron content (STEC) with time and 11 space weather variables.
+2. **Reconstruct vertical profiles.** At each grid point, Iono-Dec maps the F2 critical frequency and peak height (foF2, hmF2), bottomside thickness (B₀), E critical frequency (foE) and topside scale height (H₀) to electron density as a function of altitude.
+3. **Learn from sparse observations.** Ionosondes directly constrain four parameters at fixed stations. COSMIC-2 radio occultation (RO) profiles constrain the decoded density at moving tangent points. Both losses update Iono-Trans through the same parameter maps while the pretrained decoder stays frozen.
+
+## Reproduction
+
+### Quick start · Check the reported improvements
+
+With Git and Python 3.8 or later, run the following commands. The check uses only the Python standard library.
+
+```bash
+git clone https://github.com/li-shutong/IONIC.git
+cd IONIC
+python3 tools/rmse.py
+```
+
+This recalculates the percentage reductions from the reported RMSE values. To compute RMSE from your own matched prediction and observation pairs, use the [CSV example](docs/reproduction.md#evaluate-matched-observations).
+
+### Training and inference
+
+The [experimental protocol](docs/reproduction.md) covers data sources, screening, the day-level split, synthetic pretraining, fine-tuning and evaluation. This checkout includes the evaluation helper, figures and project website. End-to-end replication also requires the model implementation, prepared observations, original split and trained weights or retraining.
+
+## Results
+
+![Twelve reconstructions of electron density at 300 km](assets/readme/day.png)
+
+*Electron density at 300 km, sampled every two hours in UT. The enhanced band in the south shifts westward and weakens later in the day.*
+
+### Electron density RMSE
+
+Values are in **10¹¹ electrons m⁻³**. Lower is better. Reductions are relative to NeQuick.
+
+| Evaluation | Observation | NeQuick | IONIC | Reduction |
+| --- | --- | ---: | ---: | ---: |
+| Held-out profiles | Ionosonde · below F2 peak | 3.988 | **1.699** | 57.4% |
+| Held-out profiles | COSMIC-2 RO · above F2 peak | 7.207 | **2.622** | 63.6% |
+| Independent instruments | Swarm | 5.061 | **2.142** | 57.7% |
+| Independent instruments | COSMIC-2 IVM | 6.550 | **2.555** | 61.0% |
+
+The first two tests use new days from observation types used for training. Swarm and the COSMIC-2 Ion Velocity Meter (IVM) test the reconstructed field along independent satellite tracks. [Explore the comparisons](https://li-shutong.github.io/IONIC/#results).
+
+## Resources
+
+[Data sources and experimental settings](docs/reproduction.md) · [Website and asset credits](docs/site.md)

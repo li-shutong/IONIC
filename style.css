@@ -93,3 +93,8 @@ section[id]{padding:62px 0}.split,#charts{grid-template-columns:100%;gap:24px}.i
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(min-width:761px) and (max-width:1100px){.art{width:62%;right:-5%}.hero h2{font-size:2.4vw}.copy p{max-width:40vw}.actions{gap:10px}}
 html{overflow-x:clip}
+.resources{display:flex;flex-wrap:wrap;gap:14px}
+.maps{margin:0 0 40px}
+.maps img{width:100%;display:block;border-radius:12px;background:white;padding:8px}
+.maps figcaption{margin:14px auto;color:var(--muted);text-align:center;font-size:15px}
+@media(max-width:760px){nav .repro{display:none}}
