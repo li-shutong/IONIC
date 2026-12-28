@@ -98,3 +98,5 @@ html{overflow-x:clip}
 .maps img{width:100%;display:block;border-radius:12px;background:white;padding:8px}
 .maps figcaption{margin:14px auto;color:var(--muted);text-align:center;font-size:15px}
 @media(max-width:760px){nav .repro{display:none}}
+
+.weights{margin-top:24px}.weights a{color:var(--a);overflow-wrap:anywhere}

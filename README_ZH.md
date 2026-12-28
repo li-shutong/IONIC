@@ -6,7 +6,7 @@
 
 [English](README.md) · **简体中文**
 
-<a href="https://li-shutong.github.io/IONIC/"><img src="assets/readme/project.svg" height="36" alt="Project page"></a> <a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/readme/video.svg" height="36" alt="Video · 1:33"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="36" alt="Reproduction"></a>
+<a href="https://li-shutong.github.io/IONIC/"><img src="assets/readme/project.svg" height="36" alt="Project page"></a> <a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/readme/video.svg" height="36" alt="Video · 1:33"></a> <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes"><img src="assets/readme/code.svg" height="36" alt="Code"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="36" alt="Reproduction"></a>
 
 <a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/preview.webp" width="100%" alt="IONIC research film · select for full-resolution playback"></a>
 
@@ -34,21 +34,45 @@ IONIC 先用六年的模拟数据学习电子密度剖面的形态先验，再�
 
 ## 复现
 
-### 快速核算误差降幅
+### 1. 安装并验证一次前向传播
 
-安装 Git 和 Python 3.8 或更高版本即可，无需第三方 Python 包。
+[模型源代码](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) 位于另一个仓库的 `Codes/` 目录。下方命令将实现固定到测试过的版本，使用 Python 3.12 和 Bash。无需下载观测数据或权重。
 
 ```bash
 git clone https://github.com/li-shutong/IONIC.git
-cd IONIC
-python3 tools/rmse.py
+git clone --filter=blob:none --sparse https://github.com/li-shutong/LEI-Net.github.io.git ionic-source
+git -C ionic-source sparse-checkout set Codes
+git -C ionic-source checkout 20f3afacd19dfbef469fdddc25bf393899fe4725
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r ionic-source/Codes/requirements.txt
+python IONIC/tools/check_forward.py ionic-source/Codes
 ```
 
-默认使用下表中的 RMSE 重新计算降幅。如果已有逐点匹配的预测和观测数据，可按 [CSV 示例](docs/reproduction.md#evaluate-matched-observations) 计算 RMSE。
+```text
+maps: (1, 5, 100, 100)
+density: (1, 100, 100, 100)
+```
 
-### 训练与推理
+检查使用随机权重和 32 条模拟射线，验证参数图和三维场的形状与数值有效性，不代表训练后的精度。
 
-[实验复现指南](docs/reproduction.md) 列出了数据来源、质量控制、按天划分数据集、预训练和微调设置。当前版本包含评估工具、论文图和项目网页。完整复现还需要模型实现、处理后的观测数据、原始日期划分，以及训练权重或重新训练。
+### 2. 准备数据、训练和测试
+
+按[实验复现指南](docs/reproduction.md)设置 `IONIC_DATA` 并准备数据。原始数据和权重未随代码分发，可联系 [shuchangzhang@whu.edu.cn](mailto:shuchangzhang@whu.edu.cn) 索取权重。已有微调和解码器权重时，完成前两步后直接运行测试命令即可。
+
+```bash
+cd ionic-source/Codes
+python prepare_tec.py
+python split.py --seed 42
+
+python train_decoder.py --gpu-ids 0,1
+python pretrain.py --gpu-ids 0,1
+python finetune.py --gpu-ids 0,1
+
+python test.py --gpu-ids 0
+```
+
+测试输出为 `adap/result.txt`（五参数）和 `adap/edp.txt`（剖面）。[复现指南](docs/reproduction.md#release-defaults-and-study-settings)单列了代码默认值与论文设置的差异。另可在本项目根目录运行 `python3 tools/rmse.py` 核算下表降幅。
 
 ## 结果
 

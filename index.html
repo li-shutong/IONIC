@@ -53,8 +53,9 @@
 <div id="charts" aria-live="polite"></div><p id="note"></p>
 </section>
 <section id="reproduce"><div class="kicker">Reproduction</div><h2>From observations to evaluation</h2>
-<p class="intro">The study splits observations by day to keep training and test measurements separate. The protocol covers data selection, simulation, training and independent validation. Use the Python helper to check reported reductions or compute RMSE from matched observations.</p>
-<div class="resources"><a class="more" href="https://github.com/li-shutong/IONIC/blob/main/docs/reproduction.md">Experimental protocol ↗</a><a class="more" href="https://github.com/li-shutong/IONIC/blob/main/tools/rmse.py">RMSE script ↗</a></div>
+<p class="intro">Start with a CPU forward pass using synthetic rays and random weights. Then prepare the observations, train the decoder and transformer, and evaluate on held-out days. The guide lists the required data, checkpoint locations and differences between the released defaults and the study settings.</p>
+<div class="resources"><a class="more" href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes">Model code ↗</a><a class="more" href="https://github.com/li-shutong/IONIC/blob/main/docs/reproduction.md">Experimental protocol ↗</a><a class="more" href="https://github.com/li-shutong/IONIC/blob/main/tools/rmse.py">RMSE script ↗</a></div>
+<p class="weights">For trained weights, contact <a href="mailto:shuchangzhang@whu.edu.cn">shuchangzhang@whu.edu.cn</a>.</p>
 </section>
 <footer><a class="brand" href="#overview"><img width="34" height="34" src="assets/mark.svg" alt="">IONIC</a><a href="https://github.com/li-shutong/IONIC">GitHub ↗</a><a href="#overview">Back to top ↑</a></footer>
 </main>

@@ -2,11 +2,85 @@
 
 [Project overview](../README.md) · [中文介绍](../README_ZH.md) · [Interactive results](https://li-shutong.github.io/IONIC/#results)
 
-The evaluation helper runs with Python 3.8+ and no external packages. Sections below describe the experimental protocol in the manuscript. Running the helper alone does not train IONIC or recover predictions from raw observations.
+## Install the implementation
+
+[Model source](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) · [Pinned revision](https://github.com/li-shutong/LEI-Net.github.io/tree/20f3afacd19dfbef469fdddc25bf393899fe4725/Codes) · [Checkpoint requests](mailto:shuchangzhang@whu.edu.cn)
+
+Run these commands in a fresh directory with Git and Python 3.12. The first clone provides the project documentation and checks. The second fetches the authors' implementation. For GPU training, install the [PyTorch build for your CUDA environment](https://pytorch.org/get-started/locally/) inside the virtual environment before installing the requirements.
+
+```bash
+git clone https://github.com/li-shutong/IONIC.git
+git clone --filter=blob:none --sparse https://github.com/li-shutong/LEI-Net.github.io.git ionic-source
+git -C ionic-source sparse-checkout set Codes
+git -C ionic-source checkout 20f3afacd19dfbef469fdddc25bf393899fe4725
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r ionic-source/Codes/requirements.txt
+python IONIC/tools/check_forward.py ionic-source/Codes
+```
+
+Verified with Python 3.12 and PyTorch 2.8.0 on CPU. Expected shapes are `(1, 5, 100, 100)` for the maps and `(1, 100, 100, 100)` for density. The CPU check uses 32 synthetic rays and random weights. It checks tensor shapes and finite values through both modules. It does not estimate scientific accuracy.
+
+## Prepare observations and checkpoints
+
+The code release excludes data and weights. Request weights from [shuchangzhang@whu.edu.cn](mailto:shuchangzhang@whu.edu.cn). Follow the [source directory layout](https://github.com/li-shutong/LEI-Net.github.io/blob/20f3afacd19dfbef469fdddc25bf393899fe4725/Codes/README.md) and set `IONIC_DATA` to the absolute path of your prepared data. Paths below assume a POSIX shell.
+
+```bash
+cd ionic-source/Codes
+export IONIC_DATA=/absolute/path/to/your/data
+python prepare_tec.py
+python split.py --seed 42
+```
+
+| Relative to IONIC_DATA | Required content |
+| --- | --- |
+| `Adap/TEC/` | Daily STEC MAT or NetCDF files. Preprocessing writes daily NPZ files to `Adap/TEC/prepared/`. |
+| `COSMIC2/Orin_Data/` and `ionosonde/<station>/` | Daily ionPrf observations and station SAO files. Set `IONIC_IONOSONDE` for an alternative station root. |
+| `OMNI/data/omni_30min_json/` and `OMNI/data/omni_30min/` | Kp records and OMNI CSV files. |
+| `Train/Split/`, `TEC/TEC/` and `NeQuick/Data/` | Simulation manifests, synthetic ray files, JSON/ne16 volumes and drivers.csv for training. |
+
+The split script creates `adap/split/{train,val,test}.txt` inside Codes. Keep the exact manifests alongside checkpoints. A fixed seed alone cannot recover the same split if the input records differ.
+
+## Evaluate trained weights
+
+Place the fine-tuned transformer at `adap/checkpoints/best.pt` and the column decoder at `train/checkpoints/dec/column/best.pt`. Only load trusted checkpoints. Run from `ionic-source/Codes`.
+
+```bash
+python test.py --gpu-ids 0 --limit 2 --result adap/check_result.txt --edp-out adap/check_edp.txt
+python test.py --gpu-ids 0
+```
+
+The full run writes five-parameter metrics to `adap/result.txt` and profile metrics to `adap/edp.txt`. It evaluates held-out profiles. Swarm and IVM require separate along-track matching.
+
+## Train from scratch
+
+With the simulated data and real observation splits prepared, run these commands in **a fresh checkout without checkpoints**. The example uses two visible GPUs.
+
+```bash
+python train_decoder.py --gpu-ids 0,1
+python pretrain.py --gpu-ids 0,1
+python finetune.py --gpu-ids 0,1
+python test.py --gpu-ids 0
+```
+
+The three training stages write `train/checkpoints/dec/column/best.pt`, `train/checkpoints/link/best.pt` and `adap/checkpoints/best.pt`, respectively. Pretraining and fine-tuning accept `--resume-epoch N` after N completed epochs.
+
+### Release defaults and study settings
+
+The commands above use the pinned implementation's defaults. Record overrides and split manifests when comparing runs.
+
+| Setting | Released scripts | Study protocol |
+| --- | --- | --- |
+| Kp filter | Exclude Kp ≥ 5 when available | Exclude Kp > 6 |
+| Decoder | 30 epochs, batch 4 | Up to 50 epochs, batch 8 |
+| Transformer pretraining | Batch 8 × 4 accumulation steps | Effective batch 32 |
+| Fine-tuning | Batch 8 × 10 accumulation steps, initial LR 1e−5 | Batch 32, initial LR 1e−4 |
+
+The implementation uses a 100 × 100 × 100 output grid. The 200 × 200 × 1,000 grid described below refers to generation of synthetic fields. Review the settings before comparing numerical results. Changing the data cutoff changes which observations can enter the split.
 
 ## Evaluate matched observations
 
-From the repository root, check the percentage reductions from the four reported pairs of RMSE values.
+From the IONIC project root (the directory containing tools/), using Python 3.8 or later, check the percentage reductions from the four reported pairs of RMSE values.
 
 ```bash
 python3 tools/rmse.py
@@ -27,7 +101,7 @@ Expected output
 
 For each model, the helper takes the square root of the mean of squared residuals, weighting every CSV row equally. It reports `100 × (1 − RMSE_IONIC / RMSE_NeQuick)`. Use densities in units of 10¹¹ electrons m⁻³ to match the displayed scale. If your data are in electrons m⁻³, divide each value by 10¹¹ first. Keep profile tests and satellite instruments separate. The helper assumes you have already performed matching, selection and quality control.
 
-## Assemble the inputs
+## Study protocol · Data sources
 
 The study covers China and neighboring regions (3.55°–57.45° N, 83.12°–145.68° E) from 90 to 1,000 km. Observations span 2025.
 
@@ -65,5 +139,3 @@ Clip the decoder gradient norm at 1.0. Stop transformer pretraining after 15 epo
 At one epoch, supply ray endpoints, STEC, day of year, UT and space weather variables. Normalize endpoints by domain size, apply log(1 + STEC) in TECU and encode time with annual and diurnal sine/cosine pairs. The transformer estimates five maps. The fixed decoder reconstructs a vertical profile at each horizontal grid point. Ionosonde and RO supervision is unnecessary at inference.
 
 For independent validation, sample the field along Swarm and IVM tracks. For profile validation, use only held-out days and separate the two sides of the F2 peak. Compare with the [reported results](../README.md#results).
-
-The public site snapshot includes neither raw measurements nor the exact day list, trained checkpoints or training entry points. The protocol describes the study settings. Reproducing the full experiment requires these additional inputs or equivalent preprocessing and retraining.

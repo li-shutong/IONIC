@@ -6,7 +6,7 @@
 
 **English** · [简体中文](README_ZH.md)
 
-<a href="https://li-shutong.github.io/IONIC/"><img src="assets/readme/project.svg" height="36" alt="Project page"></a> <a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/readme/video.svg" height="36" alt="Video · 1:33"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="36" alt="Reproduction"></a>
+<a href="https://li-shutong.github.io/IONIC/"><img src="assets/readme/project.svg" height="36" alt="Project page"></a> <a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/readme/video.svg" height="36" alt="Video · 1:33"></a> <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes"><img src="assets/readme/code.svg" height="36" alt="Code"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="36" alt="Reproduction"></a>
 
 <a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/preview.webp" width="100%" alt="IONIC research film · select for full-resolution playback"></a>
 
@@ -34,21 +34,45 @@ Both reductions compare IONIC with NeQuick on independent satellite measurements
 
 ## Reproduction
 
-### Quick start · Check the reported improvements
+### 1. Install and run a forward pass
 
-With Git and Python 3.8 or later, run the following commands. The check uses only the Python standard library.
+The [model implementation](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) lives in a separate repository. These commands fetch the tested revision and run both modules on CPU using Python 3.12 and Bash. No observations or weights are required.
 
 ```bash
 git clone https://github.com/li-shutong/IONIC.git
-cd IONIC
-python3 tools/rmse.py
+git clone --filter=blob:none --sparse https://github.com/li-shutong/LEI-Net.github.io.git ionic-source
+git -C ionic-source sparse-checkout set Codes
+git -C ionic-source checkout 20f3afacd19dfbef469fdddc25bf393899fe4725
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r ionic-source/Codes/requirements.txt
+python IONIC/tools/check_forward.py ionic-source/Codes
 ```
 
-This recalculates the percentage reductions from the reported RMSE values. To compute RMSE from your own matched prediction and observation pairs, use the [CSV example](docs/reproduction.md#evaluate-matched-observations).
+```text
+maps: (1, 5, 100, 100)
+density: (1, 100, 100, 100)
+```
 
-### Training and inference
+The check passes 32 synthetic rays through randomly initialized modules and verifies the shapes and finite values. It does not test accuracy.
 
-The [experimental protocol](docs/reproduction.md) covers data sources, screening, the day-level split, synthetic pretraining, fine-tuning and evaluation. This checkout includes the evaluation helper, figures and project website. End-to-end replication also requires the model implementation, prepared observations, original split and trained weights or retraining.
+### 2. Prepare data, train and evaluate
+
+Follow the [data layout and training guide](docs/reproduction.md) to set `IONIC_DATA`. Data and weights are distributed separately. Request checkpoints from [shuchangzhang@whu.edu.cn](mailto:shuchangzhang@whu.edu.cn). With both trained checkpoints in place, run the preparation steps and skip directly to the test command.
+
+```bash
+cd ionic-source/Codes
+python prepare_tec.py
+python split.py --seed 42
+
+python train_decoder.py --gpu-ids 0,1
+python pretrain.py --gpu-ids 0,1
+python finetune.py --gpu-ids 0,1
+
+python test.py --gpu-ids 0
+```
+
+The test writes parameter metrics to `adap/result.txt` and profile metrics to `adap/edp.txt`. Check the [release defaults against the study settings](docs/reproduction.md#release-defaults-and-study-settings) before comparing results. To verify the reductions below, run `python3 tools/rmse.py` from the IONIC project root.
 
 ## Results
 
