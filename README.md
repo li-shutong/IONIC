@@ -2,9 +2,7 @@
 
 **Ionospheric One-forward Network with Interpretable Coupling**
 
-[![IONIC project overview](assets/cover.jpg)](assets/ionic.mp4)
-
-[Watch the research video](assets/ionic.mp4) · [Download MP4](https://raw.githubusercontent.com/li-shutong/IONIC/main/assets/ionic.mp4)
+[![IONIC · 93-second research film. Select to open the full-resolution player.](assets/preview.webp)](https://li-shutong.github.io/IONIC/#video)
 
 IONIC reconstructs regional 3D ionospheric electron density from GNSS ray measurements, time and space weather in one forward pass. The project page includes a chaptered film, an interactive profile schematic and comparisons with NeQuick.
 

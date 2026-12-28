@@ -1,14 +1,13 @@
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
-const dialog = $('dialog'), video = $('video');
+const video = $('video');
 all('[data-play]').forEach(btn => btn.onclick = () => {
-  dialog.showModal();
-  video.currentTime = Number(btn.dataset.play);
-  video.play().catch(() => video.focus());
+  video.scrollIntoView({block:'center'});
+  const start = Number(btn.dataset.play);
+  if (video.readyState) video.currentTime = start;
+  else video.onloadedmetadata = () => { video.currentTime = start; };
+  video.play().catch(() => video.focus({preventScroll:true}));
 });
-$('.close').onclick = () => dialog.close();
-dialog.onclick = e => {if(e.target === dialog) dialog.close()};
-dialog.onclose = () => video.pause();
 const links = all('nav a');
 function updateNav(){
   const active = links.filter(a => $(a.hash).getBoundingClientRect().top <= 170).pop() || links[0];

@@ -22,7 +22,7 @@ nav .active:after{content:'';position:absolute;inset:auto 0 0;background:current
 .git span{color:var(--muted)}
 .hero{position:relative;display:flex;align-items:center;min-height:clamp(610px,47vw,720px);padding:55px 0}
 .art{position:absolute;width:71%;right:-7%;top:50%;transform:translateY(-50%);pointer-events:none}
-.art img,.poster img{display:block;width:100%;height:auto}
+.art img{display:block;width:100%;height:auto}
 .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 21%),linear-gradient(transparent 87%,var(--bg))}
 .copy{position:relative}
 .kicker{gap:14px;color:var(--a);font:550 13px DM;letter-spacing:.17em;text-transform:uppercase}
@@ -48,11 +48,7 @@ strong{display:block;font-size:clamp(34px,3vw,48px);letter-spacing:-.045em;color
 strong span,b,time{color:var(--a)}
 section[id]{padding:94px 0;border-bottom:1px solid var(--line)}
 .split{grid-template-columns:1.6fr 1fr;gap:6%;align-items:center}
-.poster{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.poster:after{content:'';position:absolute;inset:0;background:#050a1433}
-.poster .play{position:absolute;left:50%;top:50%;transform:translate(-40%,-50%) scale(1.6);color:var(--a);z-index:1}
-.poster .play:before{content:'';position:absolute;top:-23px;left:-29px;height:44px;width:44px;border-radius:50%;background:#050a14bc;border:1px solid currentColor;z-index:-1}
-.poster img{transition:.5s}.poster:hover img{transform:scale(1.04)}
+.film{width:100%;aspect-ratio:16/9;display:block;background:#020711;border-radius:15px;border:1px solid var(--line)}
 .chapters button{width:100%;text-align:left;gap:22px;padding:20px 0;border-bottom:1px solid var(--line);font-size:18px}
 .chapters button:after{content:'';margin-left:auto;border:5px solid transparent;border-left:8px solid currentColor}
 time,b{font:14px monospace}
@@ -77,10 +73,6 @@ button[aria-pressed=true]{color:var(--a);background:#123738}
 @keyframes show{from{transform:scaleX(0)}}
 footer{gap:35px;padding:38px 0;color:var(--muted)}
 footer .brand{margin-right:auto;color:white}
-dialog{background:#020711;border:0;overflow:visible;width:min(1120px,94vw);padding:0}
-dialog::backdrop{background:#010612eb}
-video{display:block;width:100%;max-height:80vh}
-.close{position:absolute;right:0;top:-48px;font-size:35px;width:44px}
 @media(max-width:1000px){
 .wrap{width:90%}.hero{min-height:550px}.copy p{font-size:16px;max-width:43vw}.art{right:-12%}
 .stats div{padding-left:8%}.stats{font-size:14px}.split{gap:30px;grid-template-columns:1fr 1fr}.chapters button{font-size:16px;padding:12px 0}
