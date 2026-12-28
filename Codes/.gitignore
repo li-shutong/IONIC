@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.npz
+*.npy
+cache/
+checkpoints/
+data/
+.venv/
+adap/split/_days/

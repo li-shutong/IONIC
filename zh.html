@@ -36,9 +36,9 @@
       <p><a href="./" lang="en">English</a> · <strong>简体中文</strong></p>
       <nav class="links">
         <a href="https://github.com/li-shutong/IONIC"><img src="assets/readme/project.svg" height="34" alt="项目主页"></a>
-        <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes"><img src="assets/readme/code.svg" height="34" alt="源代码"></a>
+        <a href="https://github.com/li-shutong/IONIC/tree/main/Codes"><img src="assets/readme/code.svg" height="34" alt="源代码"></a>
         <a href="#video" data-start="0"><img src="assets/readme/video.svg" height="34" alt="视频（1 分 33 秒）"></a>
-        <a href="https://github.com/li-shutong/IONIC/blob/main/docs/reproduction.md"><img src="assets/readme/protocol.svg" height="34" alt="复现指南"></a>
+        <a href="https://github.com/li-shutong/IONIC/blob/main/README_ZH.md#复现"><img src="assets/readme/protocol.svg" height="34" alt="复现指南"></a>
       </nav>
     </header>
     <figure id="video">
@@ -134,19 +134,17 @@
 
     <section id="reproduce" class="section">
       <h2>复现</h2>
-      <p class="prose">使用模拟射线和随机权重运行 <a href="https://github.com/li-shutong/IONIC/blob/main/tools/check_forward.py">CPU 前向测试</a>，即可检查两个模块能否正常衔接。若要使用实测数据训练和评估模型，请参阅<a href="https://github.com/li-shutong/IONIC/blob/main/docs/reproduction.md">实验复现指南</a>。代码仓库未附观测数据和训练权重。</p>
+      <p class="prose">使用模拟射线和随机权重运行 <a href="https://github.com/li-shutong/IONIC/blob/main/Codes/tools/check_forward.py">CPU 前向测试</a>，即可检查两个模块能否正常衔接。若要使用实测数据训练和评估模型，请参阅<a href="https://github.com/li-shutong/IONIC/blob/main/README_ZH.md#复现">实验复现指南</a>。代码仓库未附观测数据和训练权重。</p>
       <details class="expand">
         <summary>快速开始（Python 3.12 和 Bash）</summary>
         <div class="commands">
           <button type="button" class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制</span></button>
-          <pre tabindex="0"><code>git clone https://github.com/li-shutong/IONIC.git
-git clone --filter=blob:none --sparse https://github.com/li-shutong/LEI-Net.github.io.git ionic-source
-git -C ionic-source sparse-checkout set Codes
-git -C ionic-source checkout 20f3afacd19dfbef469fdddc25bf393899fe4725
+          <pre tabindex="0"><code>git clone --depth 1 https://github.com/li-shutong/IONIC.git
+cd IONIC
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r ionic-source/Codes/requirements.txt
-python IONIC/tools/check_forward.py ionic-source/Codes</code></pre>
+python -m pip install -r Codes/requirements.txt
+python Codes/tools/check_forward.py Codes</code></pre>
         </div>
         <p class="small">测试会检查五张 100 × 100 参数图和一个 100 × 100 × 100 电子密度场的维度与数值有效性。评估精度需要训练好的权重和相应的观测数据。</p>
       </details>
@@ -155,7 +153,7 @@ python IONIC/tools/check_forward.py ionic-source/Codes</code></pre>
   </main>
   <footer>
     <a href="https://github.com/li-shutong/IONIC"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg>项目仓库</a>
-    <a href="https://github.com/li-shutong/IONIC/blob/main/docs/site.md">素材来源</a>
+    <a href="https://github.com/li-shutong/IONIC/blob/gh-pages/docs/site.md">素材来源</a>
     <a href="#overview">回到顶部 ↑</a>
   </footer>
 </body>

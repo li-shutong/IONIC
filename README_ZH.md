@@ -6,7 +6,7 @@
 
 [English](README.md) · **简体中文**
 
-<a href="https://li-shutong.github.io/IONIC/zh.html?v=3"><img src="assets/readme/project.svg" height="34" alt="项目主页"></a> <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes"><img src="assets/readme/code.svg" height="34" alt="源代码"></a> <a href="https://li-shutong.github.io/IONIC/zh.html?v=3#video"><img src="assets/readme/video.svg" height="34" alt="视频（1 分 33 秒）"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="34" alt="复现指南"></a>
+<a href="https://li-shutong.github.io/IONIC/zh.html?v=3"><img src="assets/readme/project.svg" height="34" alt="项目主页"></a> <a href="Codes"><img src="assets/readme/code.svg" height="34" alt="源代码"></a> <a href="https://li-shutong.github.io/IONIC/zh.html?v=3#video"><img src="assets/readme/video.svg" height="34" alt="视频（1 分 33 秒）"></a> <a href="#复现"><img src="assets/readme/protocol.svg" height="34" alt="复现指南"></a>
 
 <a href="https://li-shutong.github.io/IONIC/zh.html?v=3#video"><img src="assets/preview.webp" width="720" alt="IONIC 研究视频预览，点击查看高清版"></a>
 
@@ -40,7 +40,7 @@ GNSS 射线观测反映的是沿路径积分的总电子含量。不同的电子
 | Swarm · 原位观测 | 5.061 | **2.142** | 57.7% |
 | COSMIC-2 IVM · 原位观测 | 6.550 | **2.555** | 61.0% |
 
-前两行是按整日留出的测试剖面。后两行使用 Swarm 和 COSMIC-2 离子速度计（IVM）的独立沿轨观测。在本项目根目录运行 <code>python3 tools/rmse.py</code> 可核算各项降幅。
+前两行是按整日留出的测试剖面。后两行使用 Swarm 和 COSMIC-2 离子速度计（IVM）的独立沿轨观测。在本项目根目录运行 <code>python3 Codes/tools/rmse.py</code> 可核算各项降幅。
 
 <details>
 <summary>查看 300 km 高度的电子密度日变化</summary>
@@ -55,17 +55,15 @@ GNSS 射线观测反映的是沿路径积分的总电子含量。不同的电子
 
 ### CPU 前向测试
 
-[模型源代码](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) 位于另一个仓库的 <code>Codes/</code> 目录。请使用 Bash 和 Python 3.12，在空目录中运行以下命令，获取已测试的代码版本。测试使用 32 条模拟射线和随机权重，检查输出维度和数值有效性。
+[模型源代码](Codes) 和验证脚本已包含在本仓库中。请使用 Bash 和 Python 3.12，在空目录中运行以下命令，安装依赖并检查模型输出。测试使用 32 条模拟射线和随机权重，检查输出维度和数值有效性。
 
 ```bash
-git clone https://github.com/li-shutong/IONIC.git
-git clone --filter=blob:none --sparse https://github.com/li-shutong/LEI-Net.github.io.git ionic-source
-git -C ionic-source sparse-checkout set Codes
-git -C ionic-source checkout 20f3afacd19dfbef469fdddc25bf393899fe4725
+git clone --depth 1 https://github.com/li-shutong/IONIC.git
+cd IONIC
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r ionic-source/Codes/requirements.txt
-python IONIC/tools/check_forward.py ionic-source/Codes
+python -m pip install -r Codes/requirements.txt
+python Codes/tools/check_forward.py Codes
 ```
 
 ```text
@@ -75,15 +73,15 @@ density: (1, 100, 100, 100)
 
 ### 训练和评估
 
-数据来源、目录结构以及[代码默认值与实验设置的差异](docs/reproduction.md#release-defaults-and-study-settings)见[实验复现指南](docs/reproduction.md)。代码仓库未附观测数据和训练权重。可联系 [shuchangzhang@whu.edu.cn](mailto:shuchangzhang@whu.edu.cn) 索取权重。
+数据来源、目录结构以及[代码默认值与实验设置的差异](README.md#release-defaults-and-study-settings)见[实验复现指南](README.md#reproduction)。代码仓库未附观测数据和训练权重。可联系 [shuchangzhang@whu.edu.cn](mailto:shuchangzhang@whu.edu.cn) 索取权重。
 
 <details>
 <summary>查看训练和评估命令</summary>
 
-设置 <code>IONIC_DATA</code> 并准备好输入文件后，在执行 CPU 测试时使用的目录中运行以下命令。若已放置两个训练好的权重文件，可跳过中间三条训练命令。
+按[数据目录说明](Codes/README.md)设置 <code>IONIC_DATA</code> 并准备好输入文件后，在执行 CPU 测试时使用的目录中运行以下命令。若已放置两个训练好的权重文件，可跳过中间三条训练命令。
 
 ```bash
-cd ionic-source/Codes
+cd Codes
 python prepare_tec.py
 python split.py --seed 42
 
@@ -98,4 +96,4 @@ python test.py --gpu-ids 0
 
 </details>
 
-[项目主页](https://li-shutong.github.io/IONIC/zh.html?v=3) · [源代码](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) · [数据与复现](docs/reproduction.md) · [素材来源](docs/site.md)
+[项目主页](https://li-shutong.github.io/IONIC/zh.html?v=3) · [源代码](Codes) · [数据与复现](README.md#reproduction) · [素材来源](https://github.com/li-shutong/IONIC/blob/gh-pages/docs/site.md)
