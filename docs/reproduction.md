@@ -1,6 +1,6 @@
 # Reproducing the IONIC experiments
 
-[Project overview](../README.md) · [中文介绍](../README_ZH.md) · [Interactive results](https://li-shutong.github.io/IONIC/#results)
+[Project overview](../README.md) · [中文介绍](../README_ZH.md) · [Results](https://li-shutong.github.io/IONIC/#results)
 
 ## Install the implementation
 

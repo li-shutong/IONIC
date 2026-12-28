@@ -1,4 +1,4 @@
-"""Calculate pointwise RMSE from matched rows or check published reductions."""
+"""Calculate pointwise RMSE from matched rows or check reported reductions."""
 import argparse
 import csv
 import math

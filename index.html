@@ -1,62 +1,189 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IONIC — 3D Ionospheric Tomography</title>
-<meta name="description" content="IONIC learns a spatial prior from many days of data to reconstruct three-dimensional electron density from a single observation epoch.">
-<meta name="theme-color" content="#050a14">
-<meta property="og:image" content="https://li-shutong.github.io/IONIC/assets/globe.webp">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IONIC: Ionospheric One-forward Network with Interpretable Coupling</title>
+  <meta name="description" content="IONIC learns a spatial prior from six years of simulations and a year of observations to reconstruct 3D ionospheric electron density in one forward pass.">
+  <link rel="canonical" href="https://li-shutong.github.io/IONIC/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://li-shutong.github.io/IONIC/zh.html">
+  <link rel="alternate" hreflang="en" href="https://li-shutong.github.io/IONIC/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IONIC: Ionospheric One-forward Network with Interpretable Coupling">
+  <meta property="og:description" content="A learned spatial prior for single-epoch 3D ionospheric tomography.">
+  <meta property="og:url" content="https://li-shutong.github.io/IONIC/">
+  <meta property="og:image" content="https://li-shutong.github.io/IONIC/assets/overview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IONIC reconstructs 3D electron density from GNSS observations through five parameter maps.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/serif.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="site.js?v=2"></script>
 </head>
 <body id="overview">
-<header><div class="wrap"><a class="brand" href="#overview"><img width="40" height="40" src="assets/mark.svg" alt="">IONIC</a>
-<nav aria-label="Main"><a class="active" href="#overview">Overview</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a class="repro" href="#reproduce">Reproduce</a></nav>
-<a class="git" href="https://github.com/li-shutong/IONIC"><svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.08.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.64 7.64 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></svg>GitHub <span>↗</span></a>
-</div></header>
-<main class="wrap">
-<section class="hero">
-<div class="art"><img src="assets/globe.webp" alt="An illustration of the ionosphere over East Asia, crossed by satellite orbits" fetchpriority="high"></div>
-<div class="copy"><div class="kicker">3D Ionospheric Tomography</div>
-<h1>IONIC</h1>
-<h2>Ionospheric One-forward Network<br>with Interpretable Coupling</h2>
-<p>IONIC learns from many days of observations to reconstruct the 3D electron density field in a single forward pass.</p>
-<div class="actions"><button class="primary" data-play="0"><span class="play"></span>Watch video <small>1:33</small></button><a class="more" href="#method">Explore method <span>↓</span></a></div></div>
-</section>
-<div class="stats">
-<div><strong>593.5<span>M</span></strong>GNSS observations</div>
-<div><strong>6.8 <span>ms</span></strong>CPU inference time</div>
-<div><strong>57.7<span>%</span></strong>Lower Swarm RMSE vs. NeQuick</div>
-<div><strong>61.0<span>%</span></strong>Lower IVM RMSE vs. NeQuick</div>
-</div>
-<section id="video">
-<div class="kicker">Project video</div><h2>Many days of learning. One moment in 3D.</h2>
-<div class="split"><video class="film" playsinline controls preload="none" poster="assets/film.jpg" src="assets/ionic.mp4" aria-label="IONIC research film with on-screen English explanations"></video><div class="chapters">
-<button data-play="0"><time>00:00</time>Learning a spatial prior</button>
-<button data-play="25"><time>00:25</time>Two views of the ionosphere</button>
-<button data-play="45"><time>00:45</time>Joint training</button>
-<button data-play="56"><time>00:56</time>One forward pass</button>
-<button data-play="67"><time>01:07</time>Testing the reconstruction</button>
-</div></div>
-</section>
-<section id="method"><div class="kicker">Method</div><h2>How can a single snapshot reveal depth?</h2>
-<p class="intro">A GNSS signal measures the total electron content along its path. Many vertical distributions could produce the same total. IONIC learns which profile shapes recur across locations, seasons and space weather conditions.</p>
-<div class="split method"><div><article><b>01</b><div><h3>Learn from many days</h3><p>Six years of NeQuick simulations teach the decoder a prior on vertical profile shapes. Training on 2025 observations then connects these shapes to real measurements.</p></div></article>
-<article><b>02</b><div><h3>Connect two types of observations</h3><p>Ionosondes constrain four layer parameters directly. COSMIC-2 radio occultation profiles constrain the model through electron densities reconstructed by the decoder.</p></div></article>
-<article><b>03</b><div><h3>Reconstruct the 3D field</h3><p>Multihead attention combines GNSS rays, time and space weather. Iono-Trans predicts five parameter maps. Iono-Dec converts each location’s parameters into a density profile without an explicit background field or per-epoch optimization.</p></div></article></div>
-<div class="figure"><canvas width="1000" height="600" aria-label="Illustrative vertical electron density profile"></canvas>
-<div class="params" role="group" aria-label="Inspect a profile parameter"></div><p id="definition" aria-live="polite"></p></div></div>
-</section>
-<section id="results"><div class="kicker">Results</div><h2>How close are the predictions?</h2>
-<p class="intro">Root mean square error (RMSE) measures the difference between predicted and observed electron densities. Shorter bars indicate lower error. All values are in 10¹¹ electrons per cubic meter.</p>
-<figure class="maps"><img src="assets/readme/day.png" alt="Twelve maps of reconstructed electron density at 300 km" loading="lazy"><figcaption>Electron density at 300 km over China and neighboring regions, shown at two-hour intervals in UT.</figcaption></figure>
-<div class="toggle"><button aria-pressed="true">Independent satellites</button><button aria-pressed="false">Vertical profiles</button></div>
-<div id="charts" aria-live="polite"></div><p id="note"></p>
-</section>
-<section id="reproduce"><div class="kicker">Reproduction</div><h2>From observations to evaluation</h2>
-<p class="intro">Start with a CPU forward pass using synthetic rays and random weights. Then prepare the observations, train the decoder and transformer, and evaluate on held-out days. The guide lists the required data, checkpoint locations and differences between the released defaults and the study settings.</p>
-<div class="resources"><a class="more" href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes">Model code ↗</a><a class="more" href="https://github.com/li-shutong/IONIC/blob/main/docs/reproduction.md">Experimental protocol ↗</a><a class="more" href="https://github.com/li-shutong/IONIC/blob/main/tools/rmse.py">RMSE script ↗</a></div>
-<p class="weights">For trained weights, contact <a href="mailto:shuchangzhang@whu.edu.cn">shuchangzhang@whu.edu.cn</a>.</p>
-</section>
-<footer><a class="brand" href="#overview"><img width="34" height="34" src="assets/mark.svg" alt="">IONIC</a><a href="https://github.com/li-shutong/IONIC">GitHub ↗</a><a href="#overview">Back to top ↑</a></footer>
-</main>
-</body></html>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.08.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.64 7.64 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/>
+    </symbol>
+    <symbol id="film" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4z" stroke="none" fill="currentColor"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4A2 2 0 0 0 13 2H4A2 2 0 0 0 2 4V13A2 2 0 0 0 4 15H5"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#overview"><img src="assets/symbol.svg" width="36" height="36" alt="">IONIC</a>
+      <nav aria-label="Sections">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#reproduce">Reproduction</a>
+      </nav>
+      <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="zh.html">中文</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="title">
+      <h1 lang="en"><span>IONIC:</span> Ionospheric <span class="nowrap">One-forward</span> Network<br class="wide"> with Interpretable Coupling</h1>
+      <div class="links">
+        <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes">
+          <svg class="icon github" aria-hidden="true"><use href="#github"/></svg>Code
+        </a>
+        <a href="#video" data-start="0">
+          <svg class="icon" aria-hidden="true"><use href="#film"/></svg>Video
+        </a>
+        <a href="https://github.com/li-shutong/IONIC/blob/main/docs/reproduction.md">
+          <svg class="icon" aria-hidden="true"><use href="#book"/></svg>Reproduction guide
+        </a>
+      </div>
+    </div>
+
+    <div class="overview-row">
+      <figure id="video">
+        <div class="player">
+          <video playsinline controls preload="none" poster="assets/poster.webp" src="assets/ionic.mp4" width="1920" height="1080" aria-label="IONIC research video, silent with English text">
+            <a href="assets/ionic.mp4">Video (MP4)</a>
+          </video>
+          <button class="start" hidden data-start="0" aria-label="Play IONIC research video">
+            <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29"/><path d="M25 19.5 42 30 25 40.5Z"/></svg>
+            <span>1:33</span>
+          </button>
+        </div>
+        <figcaption>
+          <span>Research video</span>
+          <details class="chapters" hidden>
+            <summary>Chapters</summary>
+            <div>
+              <button data-start="0"><time datetime="PT0S">00:00</time>Learning a spatial prior</button>
+              <button data-start="25"><time datetime="PT25S">00:25</time>Complementary observations</button>
+              <button data-start="45"><time datetime="PT45S">00:45</time>Joint training</button>
+              <button data-start="56"><time datetime="PT56S">00:56</time>Single-pass inference</button>
+              <button data-start="67"><time datetime="PT67S">01:07</time>Evaluation</button>
+            </div>
+          </details>
+        </figcaption>
+      </figure>
+      <section id="abstract">
+        <h2>Abstract</h2>
+        <p>GNSS measurements constrain the total electron content along each ray but reveal little about its vertical distribution. IONIC learns a spatial prior from six years of simulations and a year of observations. This prior lets it reconstruct 3D electron density from a single epoch of GNSS data in one forward pass.</p>
+        <p>Over China and neighboring regions, IONIC reduced electron density RMSE relative to NeQuick by 57.7% on Swarm and 61.0% on COSMIC-2 IVM.</p>
+      </section>
+    </div>
+
+    <section id="method" class="section">
+      <h2>Method</h2>
+      <figure class="diagram">
+        <a href="assets/readme/method.png" aria-label="Open the method diagram at full resolution">
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/method-mobile.webp" width="1116" height="1074">
+            <img src="assets/readme/method.png" alt="Iono-Trans converts GNSS observations to five spatial parameter maps. Iono-Dec reconstructs a 3D electron density field from these maps." width="2400" height="608">
+          </picture>
+        </a>
+        <figcaption><b>Figure 1.</b> IONIC inference. The schematic omits time and space weather inputs for clarity. <a class="zoom" href="assets/readme/method.png">Enlarge</a></figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Inference.</strong> Iono-Trans uses multihead attention to combine GNSS ray geometry, slant total electron content (STEC), time and space weather. It estimates five parameter maps. Iono-Dec converts the parameters at each grid point into a vertical electron density profile.</p>
+        <p><strong>Joint training.</strong> After pretraining on NeQuick simulations (2020–2025), we freeze Iono-Dec. Two sparse data sources then constrain the same maps. Ionosondes measure four parameters directly. COSMIC-2 radio occultation (RO) profiles constrain the decoded density at each tangent point.</p>
+      </div>
+      <details class="expand">
+        <summary>The five profile parameters</summary>
+        <div class="parameters">
+          <figure class="plot">
+            <img src="assets/profile.svg" width="460" height="370" loading="lazy" alt="Schematic of a vertical electron density profile. The F2 peak is at 300 km and the E peak at 120 km.">
+            <figcaption>Illustrative profile normalized to the F2 peak density.</figcaption>
+          </figure>
+          <dl>
+            <div><dt>foF2</dt><dd>F2 critical frequency, related to peak electron density</dd></div>
+            <div><dt>hmF2</dt><dd>Altitude of the F2 peak</dd></div>
+            <div><dt>B₀</dt><dd>Thickness of the bottomside F layer</dd></div>
+            <div><dt>H₀</dt><dd>Scale height of the topside profile</dd></div>
+            <div><dt>foE</dt><dd>E layer critical frequency</dd></div>
+          </dl>
+        </div>
+      </details>
+    </section>
+
+    <section id="results" class="section">
+      <h2>Results</h2>
+      <div class="prose">
+        <p>After screening, we retained 593.5 million STEC measurements from 251 GNSS receivers in 2025. Reconstructing the field from 90 to 1,000 km took about 6.8 ms on a CPU, with no explicit background field or iterative optimization at inference.</p>
+      </div>
+      <table>
+        <caption><b>Table 1.</b> Root mean square error (RMSE) of electron density (10¹¹ electrons m⁻³). Reductions are relative to NeQuick.</caption>
+        <thead><tr><th scope="col">Observations</th><th scope="col">NeQuick</th><th scope="col">IONIC</th><th scope="col">Reduction</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ionosonde <span>Below the F2 peak</span></th><td>3.988</td><td>1.699</td><td>57.4%</td></tr>
+          <tr><th scope="row">COSMIC-2 RO <span>Above the F2 peak</span></th><td>7.207</td><td>2.622</td><td>63.6%</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="row">Swarm <span>In situ</span></th><td>5.061</td><td>2.142</td><td>57.7%</td></tr>
+          <tr><th scope="row">COSMIC-2 IVM <span>In situ</span></th><td>6.550</td><td>2.555</td><td>61.0%</td></tr>
+        </tbody>
+      </table>
+      <div class="prose">
+        <p>We evaluated ionosonde and RO profiles on days held out from training. Swarm and the COSMIC-2 Ion Velocity Meter (IVM) provided independent measurements along satellite orbits. Direct constraints are sparser above 600 km and north of 40° N.</p>
+      </div>
+      <details class="expand">
+        <summary>View reconstructions at 300 km</summary>
+        <figure class="maps">
+          <a href="assets/readme/day.png" aria-label="Open the maps at full resolution"><img src="assets/readme/day.png" alt="Twelve electron density maps at two-hour intervals" width="1050" height="386" loading="lazy"></a>
+          <figcaption><b>Figure 2.</b> Electron density at 300 km every two hours in universal time. The band of enhanced density shifts westward and weakens later in the day. <a class="zoom" href="assets/readme/day.png">Enlarge</a></figcaption>
+        </figure>
+      </details>
+    </section>
+
+    <section id="reproduce" class="section">
+      <h2>Reproduction</h2>
+      <p class="prose">Run the <a href="https://github.com/li-shutong/IONIC/blob/main/tools/check_forward.py">CPU forward test</a> with synthetic rays and random weights to verify both modules. For training and evaluation with observations, follow the <a href="https://github.com/li-shutong/IONIC/blob/main/docs/reproduction.md">reproduction guide</a>. The code release excludes observation data and trained weights.</p>
+      <details class="expand">
+        <summary>Quick start with Python 3.12 and Bash</summary>
+        <div class="commands">
+          <button type="button" class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+          <pre tabindex="0"><code>git clone https://github.com/li-shutong/IONIC.git
+git clone --filter=blob:none --sparse https://github.com/li-shutong/LEI-Net.github.io.git ionic-source
+git -C ionic-source sparse-checkout set Codes
+git -C ionic-source checkout 20f3afacd19dfbef469fdddc25bf393899fe4725
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r ionic-source/Codes/requirements.txt
+python IONIC/tools/check_forward.py ionic-source/Codes</code></pre>
+        </div>
+        <p class="small">The test checks that five 100 × 100 maps and one 100 × 100 × 100 volume contain finite values. Measuring accuracy requires trained weights and observations.</p>
+      </details>
+      <p class="contact">To request model weights, contact <a href="mailto:shuchangzhang@whu.edu.cn">shuchangzhang@whu.edu.cn</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/li-shutong/IONIC"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg>Project repository</a>
+    <a href="https://github.com/li-shutong/IONIC/blob/main/docs/site.md">Credits</a>
+    <a href="#overview">Back to top ↑</a>
+  </footer>
+</body>
+</html>
