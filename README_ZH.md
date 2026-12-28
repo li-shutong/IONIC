@@ -6,9 +6,9 @@
 
 [English](README.md) · **简体中文**
 
-<a href="https://li-shutong.github.io/IONIC/zh.html"><img src="assets/readme/project.svg" height="34" alt="项目主页"></a> <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes"><img src="assets/readme/code.svg" height="34" alt="源代码"></a> <a href="https://li-shutong.github.io/IONIC/zh.html#video"><img src="assets/readme/video.svg" height="34" alt="视频（1 分 33 秒）"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="34" alt="复现指南"></a>
+<a href="https://li-shutong.github.io/IONIC/zh.html?v=3"><img src="assets/readme/project.svg" height="34" alt="项目主页"></a> <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes"><img src="assets/readme/code.svg" height="34" alt="源代码"></a> <a href="https://li-shutong.github.io/IONIC/zh.html?v=3#video"><img src="assets/readme/video.svg" height="34" alt="视频（1 分 33 秒）"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="34" alt="复现指南"></a>
 
-<a href="https://li-shutong.github.io/IONIC/zh.html#video"><img src="assets/preview.webp" width="720" alt="IONIC 研究视频预览，点击查看高清版"></a>
+<a href="https://li-shutong.github.io/IONIC/zh.html?v=3#video"><img src="assets/preview.webp" width="720" alt="IONIC 研究视频预览，点击查看高清版"></a>
 
 </div>
 
@@ -98,4 +98,4 @@ python test.py --gpu-ids 0
 
 </details>
 
-[项目主页](https://li-shutong.github.io/IONIC/zh.html) · [源代码](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) · [数据与复现](docs/reproduction.md) · [素材来源](docs/site.md)
+[项目主页](https://li-shutong.github.io/IONIC/zh.html?v=3) · [源代码](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) · [数据与复现](docs/reproduction.md) · [素材来源](docs/site.md)

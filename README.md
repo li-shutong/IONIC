@@ -6,9 +6,9 @@
 
 **English** · [简体中文](README_ZH.md)
 
-<a href="https://li-shutong.github.io/IONIC/"><img src="assets/readme/project.svg" height="34" alt="Project page"></a> <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes"><img src="assets/readme/code.svg" height="34" alt="Code"></a> <a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/readme/video.svg" height="34" alt="Video (1:33)"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="34" alt="Reproduction guide"></a>
+<a href="https://li-shutong.github.io/IONIC/?v=3"><img src="assets/readme/project.svg" height="34" alt="Project page"></a> <a href="https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes"><img src="assets/readme/code.svg" height="34" alt="Code"></a> <a href="https://li-shutong.github.io/IONIC/?v=3#video"><img src="assets/readme/video.svg" height="34" alt="Video (1:33)"></a> <a href="docs/reproduction.md"><img src="assets/readme/protocol.svg" height="34" alt="Reproduction guide"></a>
 
-<a href="https://li-shutong.github.io/IONIC/#video"><img src="assets/preview.webp" width="720" alt="IONIC research video preview. Open the player for the full-resolution MP4."></a>
+<a href="https://li-shutong.github.io/IONIC/?v=3#video"><img src="assets/preview.webp" width="720" alt="IONIC research video preview. Open the player for the full-resolution MP4."></a>
 
 </div>
 
@@ -98,4 +98,4 @@ The evaluation writes parameter metrics to <code>adap/result.txt</code> and prof
 
 </details>
 
-[Project page](https://li-shutong.github.io/IONIC/) · [Code](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) · [Data and instructions](docs/reproduction.md) · [Credits](docs/site.md)
+[Project page](https://li-shutong.github.io/IONIC/?v=3) · [Code](https://github.com/li-shutong/LEI-Net.github.io/tree/main/Codes) · [Data and instructions](docs/reproduction.md) · [Credits](docs/site.md)
