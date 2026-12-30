@@ -31,6 +31,8 @@ During fine-tuning, two sparse observation types constrain the same maps. Ionoso
 
 ## Results
 
+### IONIC reproduces classic ionospheric phenomena
+
 <table>
   <tr>
     <td align="center" valign="top" width="33%">
@@ -44,6 +46,8 @@ During fine-tuning, two sparse observation types constrain the same maps. Ionoso
     </td>
   </tr>
 </table>
+
+### Reconstruction accuracy against observations
 
 Electron density RMSE is in **10¹¹ electrons m⁻³**. Reductions are relative to NeQuick.
 
