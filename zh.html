@@ -18,8 +18,8 @@
   <meta property="og:image:alt" content="IONIC 由 GNSS 观测估计五张参数图，进而重建三维电子密度场。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="site.js?v=3"></script>
 </head>
 <body id="overview">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -105,6 +105,67 @@
 
     <section id="results" class="section">
       <h2>结果</h2>
+      <figure id="visualizations" aria-label="东亚电子密度变化，2025 年 9 月 1 日">
+        <div class="result-player">
+          <div class="result-reel">
+            <video id="northern-crest" width="1920" height="1080" playsinline controls muted loop preload="none"
+                   poster="assets/results/northern-crest.webp" src="assets/results/northern-crest.mp4"
+                   aria-label="赤道电离异常北峰增强, 00–10 UT" aria-describedby="northern-crest-caption">
+              <a href="assets/results/northern-crest.mp4">北峰增强 (MP4)</a>
+            </video>
+            <video id="westward-shift" width="1920" height="1080" playsinline controls muted loop preload="none"
+                   poster="assets/results/westward-shift.webp" src="assets/results/westward-shift.mp4"
+                   aria-label="电子密度增强区向西移动, 03–12 UT" aria-describedby="westward-shift-caption">
+              <a href="assets/results/westward-shift.mp4">高密度区西移 (MP4)</a>
+            </video>
+            <video id="evening-descent" width="1920" height="1080" playsinline controls muted loop preload="none"
+                   poster="assets/results/evening-descent.webp" src="assets/results/evening-descent.mp4"
+                   aria-label="日落后 F 层峰高下降, 08–17 UT" aria-describedby="evening-descent-caption">
+              <a href="assets/results/evening-descent.mp4">F 层峰高下降 (MP4)</a>
+            </video>
+          </div>
+          <div class="result-controls" hidden>
+            <button class="result-play" type="button" aria-label="播放">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+            </button>
+            <span class="elapsed">0:00</span>
+            <input class="result-seek" aria-label="播放进度" type="range" min="0" max="23" step="0.05" value="0">
+            <span class="duration">0:23</span>
+            <a class="original" href="assets/results/northern-crest.mp4" aria-label="打开原始 MP4">MP4</a>
+            <button class="result-full" aria-label="全屏播放" type="button">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="result-picker">
+          <button type="button" class="previous" aria-label="上一个视频" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <div class="result-choices">
+            <a href="#northern-crest" data-duration="23">
+              <img src="assets/results/northern-crest.webp" width="144" height="81" alt="" loading="lazy">
+              <span>北峰增强<small>00–10 UT</small></span>
+            </a>
+            <a href="#westward-shift" data-duration="21">
+              <img src="assets/results/westward-shift.webp" width="144" height="81" alt="" loading="lazy">
+              <span>高密度区西移<small>03–12 UT</small></span>
+            </a>
+            <a href="#evening-descent" data-duration="21">
+              <img src="assets/results/evening-descent.webp" width="144" height="81" alt="" loading="lazy">
+              <span>F 层峰高下降<small>08–17 UT</small></span>
+            </a>
+            <input class="result-switch" aria-label="切换视频" type="range" min="1" max="3" step="1" value="1" hidden>
+          </div>
+          <button type="button" class="next" aria-label="下一个视频" hidden>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <span id="northern-crest-caption">在 115°E，20°N 与 6.75°N 处的电子密度峰值之比由 1.02 升至 2.15。</span>
+          <span id="westward-shift-caption">03–12 UT，18°N 至 23°N 纬带内高密度区的质心向西移动了 39.5°。</span>
+          <span id="evening-descent-caption">在 6.75°N、115°E 处，F 层峰高从 12 UT 的 452 km 降至 17 UT 的 329 km。</span>
+        </figcaption>
+      </figure>
       <div class="prose">
         <p>筛选后，我们保留了 2025 年来自 251 个 GNSS 接收站的 5.935 亿条 STEC 观测。在 CPU 上，单次重建 90–1,000 km 范围的三维电子密度场约需 6.8 ms，推理时无需显式输入背景场或逐历元迭代求解。</p>
       </div>
