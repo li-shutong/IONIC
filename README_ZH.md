@@ -31,6 +31,20 @@ GNSS 射线观测反映的是沿路径积分的总电子含量。不同的电子
 
 ## 结果
 
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="https://li-shutong.github.io/IONIC/zh.html#northern-crest"><img src="assets/readme/northern-crest.webp" width="480" alt="赤道电离异常北峰增强, 00–10 UT"><br>北峰增强</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://li-shutong.github.io/IONIC/zh.html#westward-shift"><img src="assets/readme/westward-shift.webp" width="480" alt="电子密度增强区向西移动, 03–12 UT"><br>高密度区西移</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://li-shutong.github.io/IONIC/zh.html#evening-descent"><img src="assets/readme/evening-descent.webp" width="480" alt="日落后 F 层峰高下降, 08–17 UT"><br>F 层峰高下降</a>
+    </td>
+  </tr>
+</table>
+
 电子密度均方根误差（RMSE）的单位为 **10¹¹ m⁻³**。降幅以 NeQuick 为基准。
 
 | 观测来源 | NeQuick | IONIC | 降幅 |

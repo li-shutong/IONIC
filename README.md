@@ -31,6 +31,20 @@ During fine-tuning, two sparse observation types constrain the same maps. Ionoso
 
 ## Results
 
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="https://li-shutong.github.io/IONIC/#northern-crest"><img src="assets/readme/northern-crest.webp" width="480" alt="Growth of the northern crest of the equatorial ionization anomaly, 00–10 UT"><br>Northern crest</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://li-shutong.github.io/IONIC/#westward-shift"><img src="assets/readme/westward-shift.webp" width="480" alt="Westward shift of the high-density region, 03–12 UT"><br>Westward shift</a>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://li-shutong.github.io/IONIC/#evening-descent"><img src="assets/readme/evening-descent.webp" width="480" alt="Post-sunset descent of the F-region peak, 08–17 UT"><br>Peak descent</a>
+    </td>
+  </tr>
+</table>
+
 Electron density RMSE is in **10¹¹ electrons m⁻³**. Reductions are relative to NeQuick.
 
 | Observations | NeQuick | IONIC | Reduction |
