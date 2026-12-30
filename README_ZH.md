@@ -34,7 +34,7 @@ GNSS 射线观测反映的是沿路径积分的总电子含量。不同的电子
 <table>
   <tr>
     <td align="center" valign="top" width="33%">
-      <a href="https://li-shutong.github.io/IONIC/zh.html#northern-crest"><img src="assets/readme/northern-crest.webp" width="480" alt="赤道电离异常北峰增强, 00–10 UT"><br>北峰增强</a>
+      <a href="https://li-shutong.github.io/IONIC/zh.html#northern-crest"><img src="assets/readme/northern-crest.webp" width="480" alt="赤道喷泉效应与电离异常北峰的演化，00–10 UT"><br>喷泉效应</a>
     </td>
     <td align="center" valign="top" width="33%">
       <a href="https://li-shutong.github.io/IONIC/zh.html#westward-shift"><img src="assets/readme/westward-shift.webp" width="480" alt="电子密度增强区向西移动, 03–12 UT"><br>高密度区西移</a>

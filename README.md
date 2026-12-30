@@ -34,7 +34,7 @@ During fine-tuning, two sparse observation types constrain the same maps. Ionoso
 <table>
   <tr>
     <td align="center" valign="top" width="33%">
-      <a href="https://li-shutong.github.io/IONIC/#northern-crest"><img src="assets/readme/northern-crest.webp" width="480" alt="Growth of the northern crest of the equatorial ionization anomaly, 00–10 UT"><br>Northern crest</a>
+      <a href="https://li-shutong.github.io/IONIC/#northern-crest"><img src="assets/readme/northern-crest.webp" width="480" alt="Equatorial fountain effect and growth of the northern EIA crest, 00–10 UT"><br>Fountain effect</a>
     </td>
     <td align="center" valign="top" width="33%">
       <a href="https://li-shutong.github.io/IONIC/#westward-shift"><img src="assets/readme/westward-shift.webp" width="480" alt="Westward shift of the high-density region, 03–12 UT"><br>Westward shift</a>
