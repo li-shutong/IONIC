@@ -3,6 +3,27 @@ const cover = document.querySelector('.start');
 const chapters = document.querySelector('.chapters');
 const copy = document.querySelector('.copy');
 const zh = document.documentElement.lang === 'zh-Hans';
+const alternate = document.querySelector('header p a[lang]');
+const panels = Array.from(document.querySelectorAll('details.expand'));
+const switchKey = 'ionic:language:' + new URL('.', location.href).pathname;
+
+// Transfer state once, within this tab. Fresh visits and shared URLs start clean.
+function readSwitch() {
+  try {
+    const state = JSON.parse(sessionStorage.getItem(switchKey));
+    sessionStorage.removeItem(switchKey);
+    if (state?.lang === document.documentElement.lang && Date.now() - state.at < 30000) return state;
+  } catch { /* The language link also works when storage is disabled. */ }
+}
+const resume = readSwitch();
+for (const panel of panels) {
+  if (resume?.open.includes(panel.id)) panel.open = true;
+}
+
+function seekTo(media, seconds) {
+  if (!media.readyState && media.networkState !== HTMLMediaElement.NETWORK_LOADING) media.load();
+  media.currentTime = seconds;
+}
 
 // The native player and the full command block also work without JavaScript.
 cover.hidden = chapters.hidden = copy.hidden = false;
@@ -80,13 +101,28 @@ function prepareResults(gallery) {
   const seek = find('.result-seek');
   const picker = find('.result-switch');
   const full = find('.result-full');
-  const alternate = document.querySelector('header p a[lang]');
   const format = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
   const fromHash = () => clips.findIndex(clip => '#' + clip.id === location.hash);
-  let index = Math.max(0, fromHash());
+  const savedTimes = resume?.times || {};
+  let index = fromHash();
+  if (index < 0) index = Math.max(0, clips.findIndex(clip => clip.id === resume?.selected));
   let current = clips[index];
   let visible = false;
-  let wantsPlay = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  let wantsPlay = resume?.wantsPlay ?? (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData);
+
+  alternate.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    alternate.hash = video.paused ? location.hash : '#video';
+    const times = Object.fromEntries(clips.map(clip => [clip.id, savedTimes[clip.id] ?? clip.currentTime]));
+    try {
+      sessionStorage.setItem(switchKey, JSON.stringify({
+        at: Date.now(), lang: alternate.lang,
+        open: panels.filter(panel => panel.open).map(panel => panel.id),
+        intro: cover.hidden ? {time: video.currentTime, playing: !video.paused, rate: video.playbackRate} : null,
+        selected: current.id, times, wantsPlay
+      }));
+    } catch { /* Keep the native link and its anchor. */ }
+  });
 
   function update() {
     toggle.classList.toggle('playing', !current.paused);
@@ -112,6 +148,9 @@ function prepareResults(gallery) {
   function change(i, writeHash = true) {
     index = (i + clips.length) % clips.length;
     current = clips[index];
+    // Defer loading the other clips until they are selected.
+    if (savedTimes[current.id]) seekTo(current, savedTimes[current.id]);
+    delete savedTimes[current.id];
     reel.style.setProperty('--offset', (-100 * index) + '%');
     clips.forEach((clip, j) => {
       const selected = j === index;
@@ -161,8 +200,7 @@ function prepareResults(gallery) {
   toggle.addEventListener('click', playOrPause);
   seek.addEventListener('input', () => {
     const position = seek.valueAsNumber;
-    if (current.readyState === 0 && current.networkState !== HTMLMediaElement.NETWORK_LOADING) current.load();
-    current.currentTime = position;
+    seekTo(current, position);
     showTime(position);
   });
   full.addEventListener('click', async () => {
@@ -238,3 +276,10 @@ function prepareResults(gallery) {
 }
 
 prepareResults(document.querySelector('#visualizations'));
+if (resume?.intro) {
+  showControls();
+  video.muted = true;
+  seekTo(video, resume.intro.time);
+  video.playbackRate = resume.intro.rate;
+  if (resume.intro.playing) video.play().catch(showControls);
+}

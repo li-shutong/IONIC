@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IONIC · 基于单历元 GNSS 观测的三维电离层层析成像</title>
-  <meta name="description" content="IONIC 从六年的模拟数据与一年的实测数据中学习电离层空间先验，利用单个历元的 GNSS 观测，一次前向传播即可重建三维电子密度场。">
+  <meta name="description" content="IONIC 从六年的模拟数据与一年的实测数据中学习电离层时空先验，利用单个历元的 GNSS 观测，一次前向传播即可重建三维电子密度场。">
   <link rel="canonical" href="https://li-shutong.github.io/IONIC/zh.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://li-shutong.github.io/IONIC/zh.html">
   <link rel="alternate" hreflang="en" href="https://li-shutong.github.io/IONIC/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="IONIC: Ionospheric One-forward Network with Interpretable Coupling">
-  <meta property="og:description" content="从长期观测中学习空间先验，实现单历元三维电离层层析成像。">
+  <meta property="og:description" content="利用学到的时空先验，实现单历元三维电离层层析成像。">
   <meta property="og:url" content="https://li-shutong.github.io/IONIC/zh.html">
   <meta property="og:image" content="https://li-shutong.github.io/IONIC/assets/overview.jpg">
   <meta property="og:image:width" content="1200">
@@ -18,8 +18,8 @@
   <meta property="og:image:alt" content="IONIC 由 GNSS 观测估计五张参数图，进而重建三维电子密度场。">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="site.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="site.js?v=4"></script>
 </head>
 <body id="overview">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -32,13 +32,13 @@
   <main id="main">
     <header>
       <h1 lang="en">IONIC: Ionospheric <span class="nowrap">One-forward</span> Network<br class="wide"> with Interpretable Coupling</h1>
-      <p>基于单历元 GNSS 观测的三维电离层层析成像</p>
+      <p class="subtitle">基于单历元 GNSS 观测的三维电离层层析成像</p>
       <p><a href="./" lang="en">English</a> · <strong>简体中文</strong></p>
-      <nav class="links">
-        <a href="https://github.com/li-shutong/IONIC"><img src="assets/readme/project.svg" height="34" alt="项目主页"></a>
-        <a href="https://github.com/li-shutong/IONIC/tree/main/Codes"><img src="assets/readme/code.svg" height="34" alt="源代码"></a>
-        <a href="#video" data-start="0"><img src="assets/readme/video.svg" height="34" alt="视频（1 分 33 秒）"></a>
-        <a href="https://github.com/li-shutong/IONIC/blob/main/README_ZH.md#复现"><img src="assets/readme/protocol.svg" height="34" alt="复现指南"></a>
+      <nav class="links" aria-label="项目资源">
+        <a href="https://github.com/li-shutong/IONIC"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg>项目仓库</a>
+        <a href="https://github.com/li-shutong/IONIC/tree/main/Codes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5-7 7 7 7m8-14 7 7-7 7"/></svg>源代码</a>
+        <a href="#video" data-start="0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3v18l16-9z" fill="currentColor" stroke="none"/></svg>视频 · 1:33</a>
+        <a href="https://github.com/li-shutong/IONIC/blob/main/README_ZH.md#复现"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 8a9 9 0 1 0 0 8M20 2v6h-6"/></svg>复现指南</a>
       </nav>
     </header>
     <figure id="video">
@@ -55,7 +55,7 @@
           <details class="chapters" hidden>
             <summary>章节</summary>
             <div>
-              <button data-start="0"><time datetime="PT0S">00:00</time>学习空间先验</button>
+              <button data-start="0"><time datetime="PT0S">00:00</time>学习时空先验</button>
               <button data-start="25"><time datetime="PT25S">00:25</time>互补观测</button>
               <button data-start="45"><time datetime="PT45S">00:45</time>联合训练</button>
               <button data-start="56"><time datetime="PT56S">00:56</time>一次前向重建</button>
@@ -65,9 +65,9 @@
         </figcaption>
       </figure>
       <section id="abstract">
-        <h2>摘要</h2>
-        <p>GNSS 射线观测给出了沿路径积分的总电子含量，却很难确定电子沿高度如何分布。IONIC 从六年的模拟数据和一年的实测数据中学习电离层随时间和空间变化的规律。借助这一先验，仅需单个历元的 GNSS 观测，模型就能通过一次前向传播重建三维电子密度场。</p>
-        <p>在中国及周边地区，我们利用 Swarm 和 COSMIC-2 IVM 的独立观测进行验证。与 NeQuick 相比，IONIC 的电子密度均方根误差（RMSE）分别降低了 57.7% 和 61.0%。</p>
+        <h2>概述</h2>
+        <p>GNSS 观测能确定射线路径上的总电子含量，却难以分辨电子沿高度的分布。IONIC 从六年模拟数据和一年实测数据中学习电子密度的时空变化规律。借助这一先验，模型仅需单个历元的 GNSS 观测，即可通过一次前向传播重建三维电子密度场。</p>
+        <p>在中国及周边地区，Swarm 和 COSMIC-2 IVM 的独立观测表明，与 NeQuick 相比，IONIC 的电子密度均方根误差（RMSE）分别降低了 57.7% 和 61.0%。</p>
       </section>
 
     <section id="method" class="section">
@@ -85,7 +85,7 @@
         <p><strong>推理。</strong>Iono-Trans 通过多头注意力融合 GNSS 射线几何、斜向总电子含量（STEC）、时间和空间天气信息，估计五张二维参数图。随后，Iono-Dec 将每个水平网格点上的五个参数转换为电子密度垂直剖面。</p>
         <p><strong>联合训练。</strong>利用 2020–2025 年的 NeQuick 模拟数据预训练后，我们固定 Iono-Dec，让两类稀疏观测共同约束同一组参数图。垂测站直接提供四个参数，COSMIC-2 无线电掩星（RO）剖面则通过各切点处的电子密度间接约束参数。</p>
       </div>
-      <details class="expand">
+      <details class="expand" id="parameters">
         <summary>五个剖面参数的物理含义</summary>
         <div class="parameters">
           <figure class="plot">
@@ -115,12 +115,12 @@
             </video>
             <video id="westward-shift" width="1920" height="1080" playsinline controls muted loop preload="none"
                    poster="assets/results/westward-shift.webp" src="assets/results/westward-shift.mp4"
-                   aria-label="电子密度增强区向西移动, 03–12 UT" aria-describedby="westward-shift-caption">
+                   aria-label="电子密度增强区向西移动，03–12 UT" aria-describedby="westward-shift-caption">
               <a href="assets/results/westward-shift.mp4">高密度区西移 (MP4)</a>
             </video>
             <video id="evening-descent" width="1920" height="1080" playsinline controls muted loop preload="none"
                    poster="assets/results/evening-descent.webp" src="assets/results/evening-descent.mp4"
-                   aria-label="日落后 F 层峰高下降, 08–17 UT" aria-describedby="evening-descent-caption">
+                   aria-label="日落后 F 层峰高下降，08–17 UT" aria-describedby="evening-descent-caption">
               <a href="assets/results/evening-descent.mp4">F 层峰高下降 (MP4)</a>
             </video>
           </div>
@@ -184,8 +184,8 @@
       <div class="prose">
         <p>垂测和掩星剖面的评估使用按整日留出的测试数据。Swarm 和 COSMIC-2 离子速度计（IVM）的沿轨原位观测用于独立验证。600 km 以上及北纬 40° 以北的掩星观测较少，这些区域的直接约束相对有限。</p>
       </div>
-      <details class="expand">
-        <summary>查看 300 km 高度的电子密度日变化</summary>
+      <details class="expand" id="maps">
+        <summary>300 km 高度的电子密度日变化</summary>
         <figure class="maps">
           <a href="assets/readme/day.png" aria-label="查看电子密度分布原图"><img src="assets/readme/day.png" alt="每隔两小时重建的 12 张电子密度分布图" width="1050" height="386" loading="lazy"></a>
           <figcaption><b>图 2</b>　300 km 高度的电子密度分布，按世界时每两小时取样一次。电子密度增强带向西移动，随后逐渐减弱。 <a class="zoom" href="assets/readme/day.png">查看大图</a></figcaption>
@@ -196,7 +196,7 @@
     <section id="reproduce" class="section">
       <h2>复现</h2>
       <p class="prose">使用模拟射线和随机权重运行 <a href="https://github.com/li-shutong/IONIC/blob/main/Codes/tools/check_forward.py">CPU 前向测试</a>，即可检查两个模块能否正常衔接。若要使用实测数据训练和评估模型，请参阅<a href="https://github.com/li-shutong/IONIC/blob/main/README_ZH.md#复现">实验复现指南</a>。代码仓库未附观测数据和训练权重。</p>
-      <details class="expand">
+      <details class="expand" id="quick-start">
         <summary>快速开始（Python 3.12 和 Bash）</summary>
         <div class="commands">
           <button type="button" class="copy" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制</span></button>
